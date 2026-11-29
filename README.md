@@ -1,21 +1,17 @@
 # NEST - 맞춤형 학사 및 생활 지원 서비스
 
-> 한 줄 소개 — 누구의 어떤 문제를 해결하는가
-> One line — whose problem does this solve?
+> 외국인 유학생의 언어 장벽과 흩어진 학사·생활 정보 문제를 해결하는 AI 다국어 통합 지원 서비스
+> An AI-powered multilingual service that helps international students overcome language barriers and scattered academic and campus-life information.
 
-**배포 URL / Live URL:** (13주차에 작성 / add in Week 13)
+**배포 URL / Live URL:** https://aix-2026-nest.vercel.app
 
-## 현재 개발 도구
-
-React + TypeScript + Vite / Java 21 + Spring Boot로 구성되어 있습니다.
-
-현재 구현된 기능:
+## 현재 구현 범위
 
 - 공통: Google 로그인·서버 세션(시연용 게스트 모드), 가입 동의·프로필(브라우저 저장), 화면 문구 한국어·영어·중국어
 - SCHOOL: 맞춤 공지 대시보드, 학교 공지 수집·AI 분석·번역, 과목알림(공통 데모 계정 LMS), 학사일정·개인 일정, 입출국 체크리스트
 - LIFE: 자유·장터·질문게시판과 자동 번역, 긴급 연락처, 주변 편의시설 지도
 
-회원 DB·서버 동의/프로필 저장·개인별 LMS 연결은 아직 구현하지 않았습니다. 실제 한양대 LMS는 공통 데모 계정의 과제 1건으로 조회와 마감 저장만 확인했습니다.
+회원 DB·서버 동의/프로필 저장·개인별 LMS 연결은 아직 구현하지 않았습니다. 실제 한양대 LMS는 공통 데모 계정의 과제 1건으로 조회와 마감 저장만 확인했습니다. 게시판 글·답글은 브라우저 탭(sessionStorage)에만 저장되어 다른 탭·기기의 사용자에게 전달되지 않습니다.
 
 ### 문서
 
@@ -47,38 +43,91 @@ React + TypeScript + Vite / Java 21 + Spring Boot로 구성되어 있습니다.
 초기 계획 기록 (`docs/archive/`): [초기 디렉터리 구성안](docs/archive/initial-structure.md), [와이어프레임 초안](docs/archive/wireframes.md)
 
 ## 1. 문제 정의 / Problem Definition
-- 사용자 / Users:
-- 상황 / Situation:
-- 페인포인트 / Pain point:
-- 성공 기준 / Success criteria:
+- 사용자 / Users: 한양대학교 ERICA 외국인 유학생
+- 상황 / Situation: 한국어로 된 학교 공지나 LMS 과제 안내를 읽고, 자신이 대상인지와 무엇을 언제까지 준비하거나 제출해야 하는지 확인할 때
+- 페인포인트 / Pain point: 공지 한 건을 처리하려면 ① 번역기나 생성형 AI에 원문을 옮기고, ② 번역문에서 대상·제출 방법을 다시 찾고, ③ 할 일을 직접 정리하고, ④ 마감일을 개인 일정에 따로 옮겨야 한다.
+- 성공 기준 / Success criteria: 공지 상세에서 본인 해당 여부와 그 이유, 해야 할 일과 마감일을 선호 언어로 확인하고, 저장 가능한 마감일을 개인 일정에 추가해 다시 찾을 수 있다. 대상이나 마감이 확실하지 않으면 원문 확인 경로를 안내한다.
 
 ## 2. 사용자 확인 / User Validation
-인터뷰 3명 요지 / Summary of three interviews:
-1.
-2.
-3.
+인터뷰 3명 요지 / Summary of three interviews (2026-10-29, 해외 대학 유학생):
+1. A (스위스 대학 3학년): 대학보다 현지 행정기관 공지가 더 어려웠고, 학교 전담 인력의 지원은 충분하다고 느꼈다.
+2. B (캐나다 대학 2학년): 할 일이 많은 긴 과제 공지가 혼란스러워 생성형 AI로 요약했다. 학교 공지 요약과 개인 상황에 맞는 행정 안내를 도움이 될 기능으로 꼽았다.
+3. C (캐나다 대학 4학년): 최근 한 달간 공지 이해에 어려움을 겪은 적이 없었고, 필요한 기능도 없다고 답했다.
+
+추가 서면 응답 1명(D)은 행사 공지의 내용과 목적을 이해하기 어려워 번역 앱에 복사해 읽었다고 답했다. 공지 때문에 마감을 놓쳤다는 응답은 없어서, 마감 누락 방지 대신 공지를 번역한 뒤 다시 읽고 찾는 수고를 줄이는 것을 목표로 정했다.
 
 ## 3. 실행 방법 / How to Run
+
+필요 / Requirements: Git, Node.js 24 (`>=24 <25`), Java 21 이상 (Maven은 저장소의 `mvnw`가 내려받음)
+
 ```bash
-git clone <repo-url>
-# 설치 / install
-# 실행 / run
+git clone https://github.com/kyle891204/aix-2026-NEST.git
+cd aix-2026-NEST
+
+# 1) 백엔드 / Backend (터미널 1) → http://127.0.0.1:8081
+cd backend
+cp .env.example .env              # Windows: copy .env.example .env
+./mvnw spring-boot:run            # Windows: mvnw.cmd spring-boot:run
+
+# 2) 프론트 / Frontend (새 터미널에서 aix-2026-NEST 폴더로 이동한 뒤) → http://localhost:5173
+cd frontend
+npm ci
+cp .env.example .env.local        # Windows: copy .env.example .env.local
+npm run dev
 ```
-필요한 환경변수 / Required environment variables: `.env.example` 참고
+
+브라우저에서 **http://localhost:5173** 을 엽니다. 백엔드를 먼저 켜야 프론트의 `/api/v1` 요청이 전달됩니다.
+
+필요한 환경변수 / Required environment variables: 키·토큰은 저장소에 없으므로 팀에 따로 요청합니다. 값이 없어도 서버는 켜지고, 해당 기능만 안내 문구와 함께 꺼집니다.
+
+| 파일 | 변수 | 용도 | 없을 때 |
+| --- | --- | --- | --- |
+| `backend/.env` | `GOOGLE_CLIENT_ID` | Google 로그인 ([auth.md](docs/features/auth.md)) | 로그인 불가. 아래 게스트 모드 사용 |
+| `backend/.env` | `GEMINI_API_KEY` | 공지 분석·번역, 게시글 번역 | 공지 상세는 "원문을 확인해 주세요", 번역은 원문 표시 |
+| `backend/.env` | `LMS_API_TOKEN` | 과목알림 (본인 한양대 LMS 토큰) | 과목알림에 "불러오지 못했어요 (LMS_NOT_CONFIGURED)" 표시 |
+| `frontend/.env.local` | `VITE_KAKAO_MAP_JS_KEY` | 주변 편의시설 지도 | 지도 대신 오류 안내, 시설 목록은 표시 |
+
+카카오 JavaScript 키는 카카오 개발자 콘솔의 JavaScript SDK 도메인에 등록한 주소에서만 동작합니다. 키에 `http://localhost:5173`을 등록하고, 터미널에 표시되는 `127.0.0.1` 대신 `localhost` 주소로 접속합니다.
+
+**키 없이 화면만 확인 / Run without keys (게스트 모드):** `backend/.env`의 `AUTH_DEMO_GUEST=true`와 `frontend/.env.local`의 `VITE_DEMO_GUEST=true`를 함께 설정하고 두 서버를 다시 켭니다. Google 로그인 없이 가입 동의 → 프로필 입력 → 학교 홈으로 들어갈 수 있습니다. 게스트 세션과 프로필은 서버 재시작이나 탭 종료 시 사라집니다.
+
+테스트 / Tests:
+
+```bash
+(cd frontend && npm test && npm run typecheck && npm run lint && npm run build)
+(cd backend && ./mvnw verify)
+```
+
+배포(Vercel·Render) 설정은 [배포 문서](docs/deployment.md)를 참고하세요.
 
 ## 4. 아키텍처 / Architecture
 ![architecture](docs/architecture.png)
 
-- 표현 계층 / Presentation:
-- 로직 계층 / Logic:
-- 데이터 계층 / Data:
+- 표현 계층 / Presentation: 로그인·가입, SCHOOL/LIFE 화면, 공지 원문·번역과 오류 안내, 프로필·게시판·개인 일정의 브라우저 저장 (`frontend/src/app`, `frontend/src/features`, `frontend/src/shared/api`, `frontend/src/shared/i18n`)
+- 로직 계층 / Logic: 세션·CSRF 확인, 공지 분석 결과 검증과 대상 판별, 번역·LMS 조회 요청 처리 (`backend/.../auth`, `notices`, `dashboard`, `matching`, `course`, `community`, `schedule`)
+- 데이터 계층 / Data: 학교 공개 게시판 수집과 서버 메모리 보관, 학사일정 JSON, Gemini·Canvas LMS 연동 (`integrations/school`, `integrations/ai`, `integrations/lms`, `backend/src/main/resources/seed/academic-calendar.json`)
+
+자세한 구조는 [코드 구조와 3계층 책임](docs/architecture.md)을 참고하세요.
 
 ## 5. 기술 스택과 선택 이유 / Tech Stack and Rationale
+
+| 기술 | 선택 이유 |
+| --- | --- |
+| React 19 · TypeScript · Vite | 공지·과목·게시판 화면과 언어 상태를 기능별 폴더로 나누고, API 응답을 타입으로 관리한다. |
+| Java 21 · Spring Boot 4 | 인증·세션, 공지 판별, 외부 호출과 오류 처리를 브라우저가 아닌 서버에서 맡아 키를 노출하지 않는다. |
+| jsoup | 학교·국제처·단과대 공개 게시판 HTML에서 공지를 수집한다. |
+| Gemini (gemini-3.5-flash-lite) | 공지 본문에서 대상·마감·할 일·서류를 추출하고, 공지와 게시글을 한·영·중으로 번역한다. |
+| Canvas LMS API | 한양대 LMS의 과목 공지·과제와 구조화된 마감을 읽는다. |
+| Kakao Maps SDK | 캠퍼스 주변 병원·마트·약국을 지도에 표시한다. |
+| Vercel · Render | 프론트와 백엔드를 각각 배포하고, 프론트의 `/api` 요청을 백엔드로 전달한다. |
 
 ## 6. 팀 구성 / Team
 | 이름 Name | 담당 영역 Area | 주요 이슈 Issues |
 |---|---|---|
-|  |  |  |
+| 강수연 | 사용자 인터뷰, 학교 공지 수집·AI 분석·번역, 입출국 체크리스트, 공지·과제 마감 저장, 서버 CSRF | #7, #8, #10 (PR #47, #48, #51, #61) |
+| 김용태 | 로그인·회원가입, 프로필·언어 설정, 게시글 AI 번역, 다국어 UI·디자인, 주변 편의시설 지도, 긴급 연락처, 배포 | #5, #13, #15, #16, #20, #27, #30 |
+| 송선우 | 장터·질문 게시판, 주변 편의시설 지도, 통합 검증, 개발 문서 정리 | #11, #12, #14, #18 (PR #36, #59, #65, #80) |
+| 이재림 | 맞춤형 대시보드, 과목알림(LMS), 학사일정·개인 일정, 프론트 공통 API, 학교 데이터 번역 | #6, #9, #10, #37, #45 |
 
 ## 7. 라이선스 / License
 MIT — 선택 이유 / Why:
