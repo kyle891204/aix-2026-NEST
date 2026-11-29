@@ -39,8 +39,8 @@ LMS_DEMO_PASSWORD=<Canvas 토큰과 다른 영문/숫자 등의 충분히 긴 �
 - `LMS_DEMO_PASSWORD`가 비어 있으면 LMS API는 503으로 닫힌다.
 - 데모 암호가 없거나 틀리면 모든 LMS 조회 API는 401을 반환한다.
 - 프론트의 LMS 메뉴에서 데모 암호를 입력한다. Canvas 토큰을 입력하는 칸이 아니다.
-- 암호는 브라우저 메모리에만 두며 로컬 저장소/쿠키에 저장하지 않는다. 화면을 나가거나
-  새로고침하면 다시 입력한다. 실제 Canvas 토큰은 백엔드에서 Canvas로만 보낸다.
+- 과목알림 데모 암호는 현재 탭의 메모리에만 두며 로컬 저장소/쿠키에 저장하지 않는다. 같은 탭에서
+  화면을 이동하면 유지되고, 새로고침하면 다시 입력한다. 실제 Canvas 토큰은 백엔드에서 Canvas로만 보낸다.
 - LMS 결과는 `Cache-Control: no-store`로 응답한다.
 - 데모를 끝내면 `lms-demo` 프로필과 `LMS_API_TOKEN`, `LMS_DEMO_PASSWORD`를 제거한다.
 
