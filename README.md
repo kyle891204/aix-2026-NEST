@@ -76,7 +76,7 @@ cp .env.example .env.local        # Windows: copy .env.example .env.local
 npm run dev
 ```
 
-브라우저에서 **http://localhost:5173** 을 엽니다. 백엔드를 먼저 켜야 프론트의 `/api/v1` 요청이 전달됩니다.
+브라우저에서 **http://localhost:5173** 을 엽니다. 백엔드를 먼저 켜야 프론트의 `/api/v1` 요청이 전달됩니다. 백엔드는 켜지자마자 학교·국제처·단과대 공개 게시판에서 공지를 수집하므로 인터넷 연결이 필요하며, 수집 설정은 [공지 문서](docs/features/notices.md)에 있습니다.
 
 필요한 환경변수 / Required environment variables: 키·토큰은 저장소에 없으므로 팀에 따로 요청합니다. 값이 없어도 서버는 켜지고, 해당 기능만 안내 문구와 함께 꺼집니다.
 
@@ -104,8 +104,8 @@ npm run dev
 ![architecture](docs/architecture.png)
 
 - 표현 계층 / Presentation: 로그인·가입, SCHOOL/LIFE 화면, 공지 원문·번역과 오류 안내, 프로필·게시판·개인 일정의 브라우저 저장 (`frontend/src/app`, `frontend/src/features`, `frontend/src/shared/api`, `frontend/src/shared/i18n`)
-- 로직 계층 / Logic: 세션·CSRF 확인, 공지 분석 결과 검증과 대상 판별, 번역·LMS 조회 요청 처리 (`backend/.../auth`, `notices`, `dashboard`, `matching`, `course`, `community`, `schedule`)
-- 데이터 계층 / Data: 학교 공개 게시판 수집과 서버 메모리 보관, 학사일정 JSON, Gemini·Canvas LMS 연동 (`integrations/school`, `integrations/ai`, `integrations/lms`, `backend/src/main/resources/seed/academic-calendar.json`)
+- 로직 계층 / Logic: 세션·CSRF 확인, 공지 분석 결과 검증과 대상 판별, 번역·LMS 조회 요청 처리 (`backend/src/main/java/com/aix/team03/` 아래 `auth`, `notices`, `dashboard`, `matching`, `course`, `community`, `schedule`)
+- 데이터 계층 / Data: 학교 공개 게시판 수집과 서버 메모리 보관, 학사일정 JSON, Gemini·Canvas LMS 연동 (같은 경로 아래 `integrations/school`, `integrations/ai`, `integrations/lms`, 그리고 `backend/src/main/resources/seed/academic-calendar.json`)
 
 자세한 구조는 [코드 구조와 3계층 책임](docs/architecture.md)을 참고하세요.
 
@@ -116,7 +116,7 @@ npm run dev
 | React 19 · TypeScript · Vite | 공지·과목·게시판 화면과 언어 상태를 기능별 폴더로 나누고, API 응답을 타입으로 관리한다. |
 | Java 21 · Spring Boot 4 | 인증·세션, 공지 판별, 외부 호출과 오류 처리를 브라우저가 아닌 서버에서 맡아 키를 노출하지 않는다. |
 | jsoup | 학교·국제처·단과대 공개 게시판 HTML에서 공지를 수집한다. |
-| Gemini (gemini-3.5-flash-lite) | 공지 본문에서 대상·마감·할 일·서류를 추출하고, 공지와 게시글을 한·영·중으로 번역한다. |
+| Gemini (기본 모델 `gemini-3.5-flash-lite`, `GEMINI_MODEL`로 변경) | 공지 본문에서 대상·마감·할 일·서류를 추출하고, 공지와 게시글을 한·영·중으로 번역한다. |
 | Canvas LMS API | 한양대 LMS의 과목 공지·과제와 구조화된 마감을 읽는다. |
 | Kakao Maps SDK | 캠퍼스 주변 병원·마트·약국을 지도에 표시한다. |
 | Vercel · Render | 프론트와 백엔드를 각각 배포하고, 프론트의 `/api` 요청을 백엔드로 전달한다. |
