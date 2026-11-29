@@ -58,7 +58,11 @@
 
 ## 3. 실행 방법 / How to Run
 
-필요 / Requirements: Git, Node.js 24 (`>=24 <25`), Java 21 이상 (Maven은 저장소의 `mvnw`가 내려받음)
+필요 / Requirements: Git, Node.js 24 (`>=24 <25`), JDK 21 이상 (Maven은 저장소의 `mvnw`가 내려받음)
+
+JRE만 있거나 Java 버전이 낮으면 백엔드 빌드가 `No compiler is provided in this environment` 오류로 멈춥니다. `java -version`으로 21 이상인지 확인하고, 여러 버전이 설치돼 있으면 `JAVA_HOME`을 JDK 21 폴더로 지정합니다. JDK가 없으면 [Temurin 21](https://adoptium.net/temurin/releases/?version=21)을 설치합니다.
+
+아래 명령은 macOS·Linux 기준이고, Windows(PowerShell) 명령은 주석에 적었습니다.
 
 ```bash
 git clone https://github.com/kyle891204/aix-2026-NEST.git
@@ -67,7 +71,7 @@ cd aix-2026-NEST
 # 1) 백엔드 / Backend (터미널 1) → http://127.0.0.1:8081
 cd backend
 cp .env.example .env              # Windows: copy .env.example .env
-./mvnw spring-boot:run            # Windows: mvnw.cmd spring-boot:run
+./mvnw spring-boot:run            # Windows: .\mvnw.cmd spring-boot:run
 
 # 2) 프론트 / Frontend (새 터미널에서 aix-2026-NEST 폴더로 이동한 뒤) → http://localhost:5173
 cd frontend
@@ -96,6 +100,13 @@ npm run dev
 ```bash
 (cd frontend && npm test && npm run typecheck && npm run lint && npm run build)
 (cd backend && ./mvnw verify)
+```
+
+Windows PowerShell 5.1에서는 `&&`를 쓸 수 없으므로 저장소 폴더에서 아래처럼 실행합니다.
+
+```powershell
+cd frontend; npm test; npm run typecheck; npm run lint; npm run build; cd ..
+cd backend; .\mvnw.cmd verify; cd ..
 ```
 
 배포(Vercel·Render) 설정은 [배포 문서](docs/deployment.md)를 참고하세요.
