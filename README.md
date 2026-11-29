@@ -130,4 +130,8 @@ npm run dev
 | 이재림 | 맞춤형 대시보드, 과목알림(LMS), 학사일정·개인 일정, 프론트 공통 API, 학교 데이터 번역 | #6, #9, #10, #37, #45 |
 
 ## 7. 라이선스 / License
-MIT — 선택 이유 / Why:
+MIT — 선택 이유 / Why: 수업 결과물로 공개한 코드이므로, 저작권 표시만 남기면 누구나 참고·수정·재사용할 수 있는 단순한 허용 라이선스를 골랐다. 주요 라이브러리(React·Vite·jsoup는 MIT, Spring Boot는 Apache 2.0)도 허용 라이선스라 함께 쓰는 데 제약이 없다. 전문은 [LICENSE](LICENSE)에 있다.
+
+MIT는 이 저장소의 코드에만 적용된다. 아래 자료는 각 권리자의 조건을 따른다.
+- 학교 공지·학사일정(`backend/src/main/resources/seed/academic-calendar.json`), 한양대 심볼(`frontend/public/images/hanyang-symbol.png`): 한양대학교 저작물. 수업 시연 목적으로만 사용한다.
+- 주한공관 연락처(`frontend/src/features/life/data/emergency-contacts.ts`): 외교부 주한공관주소록, 공공누리 제1유형(출처표시). 출처: 외교부 누리집(https://www.mofa.go.kr)
