@@ -95,6 +95,8 @@ npm run dev
 
 **기능별 환경변수 / Feature configuration** 아래 값은 해당 기능을 확인할 때 설정합니다. 값이 비어 있어도 게스트 모드로 기본 화면을 볼 수 있습니다.
 
+키·토큰은 저장소에 포함되어 있지 않습니다. 개발용 키가 필요하면 팀에 문의하고, LMS 토큰은 본인 한양대 LMS 계정에서 발급받습니다.
+
 | 파일 | 변수 | 용도 | 없을 때 |
 | --- | --- | --- | --- |
 | `backend/.env` | `GOOGLE_CLIENT_ID` | Google 로그인 ([auth.md](docs/features/auth.md)) | Google 로그인 불가. 위 게스트 모드로 화면 확인 |
@@ -104,7 +106,9 @@ npm run dev
 
 카카오 JavaScript 키는 카카오 개발자 콘솔의 JavaScript SDK 도메인에 등록한 주소에서만 동작합니다. 키에 `http://localhost:5173`을 등록하고, 터미널에 표시되는 `127.0.0.1` 대신 `localhost` 주소로 접속합니다.
 
-서버를 재시작하면 게스트 세션이 초기화됩니다. 프론트의 `VITE_DEMO_GUEST`는 화면 미리보기용 별도 설정입니다. [배포 문서](docs/deployment.md)
+서버를 재시작하면 새 게스트 ID가 발급됩니다. 동의와 프로필을 다시 입력해야 하며, 이전 게스트 ID로 저장한 개인 일정은 보이지 않습니다.
+
+프론트의 `VITE_DEMO_GUEST=true`는 백엔드 게스트 모드(`AUTH_DEMO_GUEST`) 없이 일부 화면을 미리 보는 설정입니다. 백엔드 게스트 세션이 필요한 기능은 `AUTH_DEMO_GUEST=true`로 확인합니다. [배포 문서](docs/deployment.md)
 
 테스트 / Tests:
 
