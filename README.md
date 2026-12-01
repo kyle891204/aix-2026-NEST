@@ -1,17 +1,26 @@
 # NEST - 맞춤형 학사 및 생활 지원 서비스
 
-> 외국인 유학생의 언어 장벽과 흩어진 학사·생활 정보 문제를 해결하는 AI 다국어 통합 지원 서비스
-> An AI-powered multilingual service that helps international students overcome language barriers and scattered academic and campus-life information.
+> 한양대 ERICA 외국인 유학생을 위한 다국어 학사·생활 지원 서비스입니다. 나에게 해당하는 학교 공지와 할 일을 선호 언어로 확인하고, 마감일을 개인 일정에 저장할 수 있습니다.
+>
+> NEST helps international students at Hanyang University ERICA navigate academics and campus life. Students can see which notices apply to them, read what they need to do in their preferred language, and save deadlines to a personal calendar.
 
-**배포 URL / Live URL:** https://aix-2026-nest.vercel.app
+**배포 URL / Live URL** https://aix-2026-nest.vercel.app
+
+## 시연 순서 / Demo Walkthrough
+
+1. Google로 로그인한 뒤 동의와 프로필 입력을 마치고 선호 언어를 선택합니다.
+2. **SCHOOL → 전체공지**에서 마감이 남은 공지를 열고, **쉬운 설명**에서 해당 여부·할 일·마감일을 확인합니다. 저장 버튼이 활성화된 공지는 개인 일정에 추가하고 **학사일정 → 개인 저장**에서 확인합니다.
+3. **LIFE**에서 자유게시판의 외국어 예시 글과 답글을 열어 번역과 원문을 비교하고, 생활안내에서 주변 편의시설이나 긴급 연락처를 확인합니다.
+
+공지의 AI 분석은 상세를 처음 열 때 실행되며, 분석 결과는 서버를 재시작하면 초기화됩니다. 상세에서 분석을 마친 뒤 SCHOOL 홈으로 돌아가면 **나에게 해당하는 공지**에서 ‘해당’으로 판정된 공지를 확인할 수 있습니다.
 
 ## 현재 구현 범위
 
-- 공통: Google 로그인·서버 세션(시연용 게스트 모드), 가입 동의·프로필(브라우저 저장), 화면 문구 한국어·영어·중국어
-- SCHOOL: 맞춤 공지 대시보드, 학교 공지 수집·AI 분석·번역, 과목알림(공통 데모 계정 LMS), 학사일정·개인 일정, 입출국 체크리스트
-- LIFE: 자유·장터·질문게시판과 자동 번역, 긴급 연락처, 주변 편의시설 지도
+- **공통** Google 로그인·서버 세션, 가입 동의·프로필 입력, 한국어·영어·중국어 화면. 동의와 프로필은 현재 탭의 브라우저 저장소에 보관합니다.
+- **SCHOOL** 맞춤 공지 대시보드, 학교 공지 수집·AI 분석·번역, 과목알림, 학사일정·개인 일정, 입출국 체크리스트. 개인 일정은 같은 브라우저에 계정별로 저장합니다. 과목알림은 공통 LMS 데모 계정을 사용하며, 배포본에서 데모가 활성화된 경우 데모 암호를 입력해야 합니다. 실제 한양대 LMS에서는 데모 계정의 과제 1건을 조회하고 마감을 저장하는 흐름을 확인했습니다.
+- **LIFE** 자유·장터·질문게시판과 자동 번역, 긴급 연락처, 주변 편의시설 지도. 게시판에는 다국어 예시 글·답글이 있으며, 새로 작성한 글과 답글은 현재 탭에만 저장합니다.
 
-회원 DB·서버 동의/프로필 저장·개인별 LMS 연결은 아직 구현하지 않았습니다. 실제 한양대 LMS는 공통 데모 계정의 과제 1건으로 조회와 마감 저장만 확인했습니다. 게시판 글·답글은 브라우저 탭(sessionStorage)에만 저장되어 다른 탭·기기의 사용자에게 전달되지 않습니다.
+회원 DB·서버 동의/프로필 저장·개인별 LMS 연결은 아직 구현하지 않았습니다.
 
 ### 문서
 
@@ -68,7 +77,9 @@
 
 JRE만 있거나 Java 버전이 낮으면 백엔드 빌드가 `No compiler is provided in this environment` 오류로 멈춥니다. `java -version`으로 21 이상인지 확인하고, 여러 버전이 설치돼 있으면 `JAVA_HOME`을 JDK 21 폴더로 지정합니다. JDK가 없으면 [Temurin 21](https://adoptium.net/temurin/releases/?version=21)을 설치합니다.
 
-아래 명령은 macOS·Linux 기준이고, Windows(PowerShell) 명령은 주석에 적었습니다.
+**키 없이 실행하려면** 백엔드를 켜기 전에 `backend/.env`의 `AUTH_DEMO_GUEST`를 `true`로 바꿉니다. 게스트 세션으로 동의 → 프로필 입력 → 학교 홈까지 확인할 수 있습니다. Google 로그인을 시험하려면 `AUTH_DEMO_GUEST=false`로 두고 아래 표의 `GOOGLE_CLIENT_ID`를 설정합니다.
+
+아래 명령은 macOS·Linux 기준이고, Windows(PowerShell) 명령은 주석에 적었습니다. 환경 파일 복사는 처음 실행할 때만 합니다.
 
 ```bash
 git clone https://github.com/kyle891204/aix-2026-NEST.git
@@ -76,30 +87,35 @@ cd aix-2026-NEST
 
 # 1) 백엔드 / Backend (터미널 1) → http://127.0.0.1:8081
 cd backend
-cp .env.example .env              # Windows: copy .env.example .env
-./mvnw spring-boot:run            # Windows: .\mvnw.cmd spring-boot:run
+cp .env.example .env              # Windows: Copy-Item .env.example .env
+# 키 없이 실행할 경우 .env의 AUTH_DEMO_GUEST=true 설정 후 다음 명령 실행
+./mvnw spring-boot:run             # Windows: .\mvnw.cmd spring-boot:run
 
 # 2) 프론트 / Frontend (새 터미널에서 aix-2026-NEST 폴더로 이동한 뒤) → http://localhost:5173
 cd frontend
 npm ci
-cp .env.example .env.local        # Windows: copy .env.example .env.local
+cp .env.example .env.local        # Windows: Copy-Item .env.example .env.local
 npm run dev
 ```
 
 브라우저에서 **http://localhost:5173** 을 엽니다. 백엔드를 먼저 켜야 프론트의 `/api/v1` 요청이 전달됩니다. 백엔드는 켜지자마자 학교·국제처·단과대 공개 게시판에서 공지를 수집하므로 인터넷 연결이 필요하며, 수집 설정은 [공지 문서](docs/features/notices.md)에 있습니다.
 
-필요한 환경변수 / Required environment variables: 키·토큰은 저장소에 없으므로 팀에 따로 요청합니다. 값이 없어도 서버는 켜지고, 해당 기능만 안내 문구와 함께 꺼집니다.
+**기능별 환경변수 / Feature configuration** 아래 값은 해당 기능을 확인할 때 설정합니다. 값이 비어 있어도 게스트 모드로 기본 화면을 볼 수 있습니다.
+
+키·토큰은 저장소에 포함되어 있지 않습니다. 개발용 키가 필요하면 팀에 문의하고, LMS 토큰은 본인 한양대 LMS 계정에서 발급받습니다.
 
 | 파일 | 변수 | 용도 | 없을 때 |
 | --- | --- | --- | --- |
-| `backend/.env` | `GOOGLE_CLIENT_ID` | Google 로그인 ([auth.md](docs/features/auth.md)) | 로그인 불가. 아래 게스트 모드 사용 |
+| `backend/.env` | `GOOGLE_CLIENT_ID` | Google 로그인 ([auth.md](docs/features/auth.md)) | Google 로그인 불가. 위 게스트 모드로 화면 확인 |
 | `backend/.env` | `GEMINI_API_KEY` | 공지 분석·번역, 전체공지 제목·게시글 번역, 대시보드·과목알림·학사일정 제목 번역, "주변 전체" 편의시설 이름·주소 번역 | 공지 상세는 "원문을 확인해 주세요", 번역은 원문 표시 |
 | `backend/.env` | `LMS_API_TOKEN` | 과목알림 (본인 한양대 LMS 토큰) | 과목알림에 "불러오지 못했어요 (LMS_NOT_CONFIGURED)" 표시 |
 | `frontend/.env.local` | `VITE_KAKAO_MAP_JS_KEY` | 주변 편의시설 지도 | 지도 대신 오류 안내, 시설 목록은 표시 |
 
 카카오 JavaScript 키는 카카오 개발자 콘솔의 JavaScript SDK 도메인에 등록한 주소에서만 동작합니다. 키에 `http://localhost:5173`을 등록하고, 터미널에 표시되는 `127.0.0.1` 대신 `localhost` 주소로 접속합니다.
 
-**키 없이 화면만 확인 / Run without keys (게스트 모드):** `backend/.env`에 `AUTH_DEMO_GUEST=true`를 설정하고 백엔드를 다시 켭니다. 백엔드가 비로그인 요청에 게스트 세션을 만들어 주므로, Google 로그인 없이 가입 동의 → 프로필 입력 → 학교 홈으로 들어갈 수 있습니다. 게스트 세션과 프로필은 서버 재시작이나 탭 종료 시 사라집니다. 프론트의 `VITE_DEMO_GUEST`는 백엔드 게스트 모드 없이 화면만 미리 볼 때 쓰는 별도 설정입니다([배포 문서](docs/deployment.md)).
+서버를 재시작하면 새 게스트 ID가 발급됩니다. 동의와 프로필을 다시 입력해야 하며, 이전 게스트 ID로 저장한 개인 일정은 보이지 않습니다.
+
+프론트의 `VITE_DEMO_GUEST=true`는 백엔드 게스트 모드(`AUTH_DEMO_GUEST`) 없이 일부 화면을 미리 보는 설정입니다. 백엔드 게스트 세션이 필요한 기능은 `AUTH_DEMO_GUEST=true`로 확인합니다. [배포 문서](docs/deployment.md)
 
 테스트 / Tests:
 
