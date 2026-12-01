@@ -4,7 +4,7 @@
 >
 > NEST helps international students at Hanyang University ERICA navigate academics and campus life. Students can see which notices apply to them, read what they need to do in their preferred language, and save deadlines to a personal calendar.
 
-**배포 URL / Live URL** [NEST 열기](https://aix-2026-nest.vercel.app)
+**배포 URL / Live URL** https://aix-2026-nest.vercel.app
 
 ## 시연 순서 / Demo Walkthrough
 
@@ -12,11 +12,15 @@
 2. **SCHOOL → 전체공지**에서 마감이 남은 공지를 열고, **쉬운 설명**에서 해당 여부·할 일·마감일을 확인합니다. 저장 버튼이 활성화된 공지는 개인 일정에 추가하고 **학사일정 → 개인 저장**에서 확인합니다.
 3. **LIFE**에서 자유게시판의 외국어 예시 글과 답글을 열어 번역과 원문을 비교하고, 생활안내에서 주변 편의시설이나 긴급 연락처를 확인합니다.
 
+공지의 AI 분석은 상세를 처음 열 때 실행되며, 분석 결과는 서버를 재시작하면 초기화됩니다. 상세에서 분석을 마친 뒤 SCHOOL 홈으로 돌아가면 **나에게 해당하는 공지**에서 ‘해당’으로 판정된 공지를 확인할 수 있습니다.
+
 ## 현재 구현 범위
 
 - **공통** Google 로그인·서버 세션, 가입 동의·프로필 입력, 한국어·영어·중국어 화면. 동의와 프로필은 현재 탭의 브라우저 저장소에 보관합니다.
 - **SCHOOL** 맞춤 공지 대시보드, 학교 공지 수집·AI 분석·번역, 과목알림, 학사일정·개인 일정, 입출국 체크리스트. 개인 일정은 같은 브라우저에 계정별로 저장합니다. 과목알림은 공통 LMS 데모 계정을 사용하며, 배포본에서 데모가 활성화된 경우 데모 암호를 입력해야 합니다. 실제 한양대 LMS에서는 데모 계정의 과제 1건을 조회하고 마감을 저장하는 흐름을 확인했습니다.
 - **LIFE** 자유·장터·질문게시판과 자동 번역, 긴급 연락처, 주변 편의시설 지도. 게시판에는 다국어 예시 글·답글이 있으며, 새로 작성한 글과 답글은 현재 탭에만 저장합니다.
+
+회원 DB·서버 동의/프로필 저장·개인별 LMS 연결은 아직 구현하지 않았습니다.
 
 ### 문서
 
